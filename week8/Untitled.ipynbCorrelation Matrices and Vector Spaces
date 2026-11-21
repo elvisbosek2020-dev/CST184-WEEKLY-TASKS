@@ -1,0 +1,143 @@
+{
+ "cells": [
+  {
+   "cell_type": "code",
+   "execution_count": 1,
+   "id": "e1790253-359a-4a70-8d33-58074302dccc",
+   "metadata": {},
+   "outputs": [
+    {
+     "ename": "ERROR",
+     "evalue": "Error: object 'climate' not found\n",
+     "output_type": "error",
+     "traceback": [
+      "Error: object 'climate' not found\nTraceback:\n",
+      "1. .handleSimpleError(function (cnd) \n . {\n .     watcher$capture_plot_and_output()\n .     cnd <- sanitize_call(cnd)\n .     watcher$push(cnd)\n .     switch(on_error, continue = invokeRestart(\"eval_continue\"), \n .         stop = invokeRestart(\"eval_stop\"), error = NULL)\n . }, \"object 'climate' not found\", base::quote(eval(expr, envir)))"
+     ]
+    }
+   ],
+   "source": [
+    "# 1. Compute the initial correlation matrix\n",
+    "scaled_climate <- scale(climate)\n",
+    "cor_matrix <- cor(scaled_climate)\n",
+    "print(\"Initial Correlation Matrix:\")\n",
+    "print(cor_matrix)\n",
+    "\n",
+    "# 2. Add a sixth country (Country F) with extreme values\n",
+    "climate <- rbind(climate, c(10.0, 1.5, 0.4))\n",
+    "rownames(climate)[6] <- \"F\"\n",
+    "\n",
+    "# 3. Re-scale and re-compute correlation\n",
+    "scaled_climate_new <- scale(climate)\n",
+    "cor_matrix_new <- cor(scaled_climate_new)\n",
+    "print(\"Updated Correlation Matrix with Country F:\")\n",
+    "print(cor_matrix_new)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 2,
+   "id": "0d0b2439-0e1c-4153-ab33-773508c51904",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "[1] \"--- Initial Correlation Matrix ---\"\n",
+      "                     CO2       Temp Deforestation\n",
+      "CO2            1.0000000  0.7490355    -0.9195016\n",
+      "Temp           0.7490355  1.0000000    -0.8976824\n",
+      "Deforestation -0.9195016 -0.8976824     1.0000000\n",
+      "[1] \"--- Updated Correlation Matrix with Country F ---\"\n",
+      "                     CO2       Temp Deforestation\n",
+      "CO2            1.0000000  0.8327314    -0.9443520\n",
+      "Temp           0.8327314  1.0000000    -0.8983852\n",
+      "Deforestation -0.9443520 -0.8983852     1.0000000\n"
+     ]
+    }
+   ],
+   "source": [
+    "# 1. Define the climate dataset (Countries A through E)\n",
+    "climate <- matrix(c(\n",
+    "  9.2, 1.1, 0.8,\n",
+    "  6.5, 0.9, 1.2,\n",
+    "  2.3, 0.7, 2.5,\n",
+    "  3.8, 1.0, 1.5,\n",
+    "  7.1, 1.2, 0.9\n",
+    "), nrow=5, byrow=TRUE)\n",
+    "\n",
+    "colnames(climate) <- c(\"CO2\", \"Temp\", \"Deforestation\")\n",
+    "rownames(climate) <- c(\"A\", \"B\", \"C\", \"D\", \"E\")\n",
+    "\n",
+    "# 2. Scale and compute the initial correlation matrix\n",
+    "scaled_climate <- scale(climate)\n",
+    "cor_matrix <- cor(scaled_climate)\n",
+    "print(\"--- Initial Correlation Matrix ---\")\n",
+    "print(cor_matrix)\n",
+    "\n",
+    "# 3. Add Country F with extreme values\n",
+    "climate <- rbind(climate, c(10.0, 1.5, 0.4))\n",
+    "rownames(climate)[6] <- \"F\"\n",
+    "\n",
+    "# 4. Re-scale and re-compute correlation with Country F included\n",
+    "scaled_climate_new <- scale(climate)\n",
+    "cor_matrix_new <- cor(scaled_climate_new)\n",
+    "print(\"--- Updated Correlation Matrix with Country F ---\")\n",
+    "print(cor_matrix_new)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 3,
+   "id": "8ce87ff9-eb9d-45b4-9a5e-f356b9b0dc7a",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "image/png": "iVBORw0KGgoAAAANSUhEUgAAA0gAAANICAMAAADKOT/pAAAARVBMVEX9/v0AAABMTUxnaGd7\ne3t9ACWLjIuZmpmmpqaxsrG7vLvDIgDFxsXOz87X2Nff4N/hPADn6Ofu7+740HT75Jr9/v3/\n/8gF+eg9AAAAF3RSTlP///////////////////////////8A/1hm9KEAAAAJcEhZcwAAEnQA\nABJ0Ad5mH3gAACAASURBVHic7d3poqLaomThi1p2x+ZqHev9H7VEBYFAJTNdgSsc48fepg0I\nzk8R0fU/J2ebxbQoivnqUJ1x/lfR/P97GzLVn70HdbLk/9CAu/o3S9O+zQ+vj7j+xzivzaSo\nmt/O+rdhvJ8/v/zHIL2acbeeJf+Hnt3V2z0zQ/rT9RGYEdKyaDS5PjX/C6T9/NVtfgjS6xl3\n6lvyf+jxXa3vmRXSH6+PxHyQWqOpKGaXM/9lA+L1bf8E0ltn3K53yf+hx/P/p+2xv4bEVuDJ\nCGlbru7p5ng6Ha8bOtvy3G+A1L/k/xCQPjAbpGnzuXhWDq3yxDdA6l/yfwhIH5gL0q58d1D/\naz9dbo/lie47lMv/D8tJMVmWNzpvfE/X9Y2W5SiczK9P6PWW0uVfm/M1i/mmM9P21FfnET2r\nr7JflDM59r1H2swn5XzuV30y4125N2662DfnuJoU09WrJX9+28502ot3v6sP71ljafrm0lkX\n3cnK+miv3OdzHfTo3a9a1Pfsd+eCtDqvuJWe3Qdpe31cZtV7i9l9Co0zmuN5X+0Um+weTv0w\naU2tet+yFUj1xKqpPZnxcVb9Y36f47r8z33YPVjy57dtTae7ePVdfXzP6qv0zqWzLjprq/Mv\nWbnP5zrs0WtetVj2rJ1flwtS+aTW89RTPVzN/1fVA/ryrLZrXLI+tR6/Q+Oi3aOp11O7DPFV\n0ax53X3zgsPzGR/ve7Ub46OssTv4wZI/v23ztCxedVef3LPqKv1zaa+L7tpq/0vm/mKuVc8f\nvdZVi/Xp9+eC1H6U5Ozm/8uHd9E8cRmV5bbIeTwe5oXs8SvfhKzP20vlU/j00dSL82bcfnqb\n2rE8Y3E8HRdF9x6UA2BxBrSb3a77ZMblWdPz6NpV073Oqb0z4cGSP79t87QsXjXFJ/esOvFg\nLs110bqj7Xrn/mKuAx+9ovUIHE+/vg+EVD4/XZ4Hl9WJ8pLDanp5Xj/KYNnWz2mbzihuTnVR\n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\ngg==",
+      "text/plain": [
+       "Plot with title \"Climate Indicator Correlation Heatmap\""
+      ]
+     },
+     "metadata": {
+      "image/png": {
+       "height": 420,
+       "width": 420
+      }
+     },
+     "output_type": "display_data"
+    }
+   ],
+   "source": [
+    "# Generate a quick heatmap of your correlation matrix\n",
+    "heatmap(cor_matrix, main = \"Climate Indicator Correlation Heatmap\", Colv = NA, Rowv = NA)\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "8bbda888-e43c-469c-a805-baf60028f4a6",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "R",
+   "language": "R",
+   "name": "ir"
+  },
+  "language_info": {
+   "codemirror_mode": "r",
+   "file_extension": ".r",
+   "mimetype": "text/x-r-source",
+   "name": "R",
+   "pygments_lexer": "r",
+   "version": "4.6.2"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}

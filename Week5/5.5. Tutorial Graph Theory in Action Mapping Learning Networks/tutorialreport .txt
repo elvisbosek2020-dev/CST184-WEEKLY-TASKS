@@ -1,0 +1,12 @@
+Based on the workflow and final visualization (week5_network_final.png), here is a breakdown of what the graph shows regarding your NGO's goals for SDG 4 (Quality Education) and SDG 10 (Reduced Inequalities):
+1. Centrality and Key Hubs (Who plays a central role?)
+•	Larger Nodes = More Connections: Because node sizes are scaled by degree (G.degree(n) * 600), the largest circles represent the most central people in the network (such as mentors or active educators).
+•	The New Mentor ("Zoe"): By adding Zoe and connecting her strongly to students like Alice and Diana, she becomes a new regional hub. In a real educational network, this means she can effectively distribute learning resources, mentor multiple students simultaneously, and prevent bottlenecks.
+2. Inclusion and Isolation (Who might be at risk?)
+•	Smaller Nodes at the Periphery: Nodes with fewer connections appear much smaller. If a student is connected to only one person (degree of 1), they sit on the outer edges of the graph.
+•	SDG 10 Implication: These peripheral students are vulnerable to exclusion. If their single connection or mentor becomes inactive, they risk dropping out of the support network entirely. The NGO can use this graph to identify those isolated students and target them with additional mentoring support.
+3. Resilience and Connectivity (How strong is the network?)
+•	Edge Thickness = Collaboration Strength: Thicker lines represent higher weights (stronger or more frequent interactions).
+•	Structural Integrity: Even after removing the edge between Ben and Farid, the graph remains connected (True), showing that alternative pathways exist. However, if a key bridge connecting two clusters is removed, the network splits into isolated sub-groups—highlighting where additional cross-regional bridges need to be built.
+In short, the graph provides a blueprint for equity: it proves who is overloaded, who is isolated, and where the NGO needs to invest resources to build a more resilient and inclusive learning community.
+

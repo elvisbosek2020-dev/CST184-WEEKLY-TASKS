@@ -1,0 +1,10 @@
+How sets group related data
+How relations can represent structured records
+How functions let us retrieve specific values by key
+How cardinality tells us the size of a data
+
+1. Sets (Grouping Unique Items)Think of a set like a collection where no duplicates are allowed. In Python, sets are great for organizing lists of things and seeing how they overlap:Union: Combines two groups together. It gives you a complete list of all the different countries involved, without repeating any names.Intersection: Shows only the overlap. It finds the countries that show up in both groups at the same time.Difference: Shows what's unique to the first list. It removes any countries that also appear in the second group.
+2. Relations (Connecting Pairs of Data)A relation is just a way to pair two pieces of information together—like a country and its score:Tuples ("Nepal", 65): Each pair links a item to a specific detail.Lists of Pairs: By looping through a list of these pairs, you can print out structured records, similar to rows in a basic spreadsheet.
+3. Functions / Dictionaries (Looking Up Values by Name)In math, a function takes an input and gives you back one specific output. A Python dictionary does the exact same thing:Key $\rightarrow$ Value: You give it a key (like "Brazil"), and it instantly returns the value assigned to it (2.1).Fast Lookups: Instead of searching through a whole list line-by-line, you can grab the exact answer directly using emissions_per_capita["Brazil"].
+4. Cardinality (Counting the Size)Cardinality is just a fancy math word for "how many items are in the set."Using len(sdg6_countries) counts the total number of unique items.Since sets don't allow duplicates, cardinality gives you the exact count of individual countries without accidentally double-counting any.seter capita:", emissions_per_capita["Brazil"])
+

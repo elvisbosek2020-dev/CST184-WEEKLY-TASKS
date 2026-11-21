@@ -1,0 +1,8 @@
+1. Which regions have the highest renewable energy adoption?Latin America and Northern/Western Europe consistently lead in renewable energy percentages.Countries in these regions often leverage strong natural geography—such as vast river networks for hydropower (e.g., Brazil) or abundant geothermal and wind resources (e.g., Norway and Iceland)—allowing renewables to account for well over $60\text{--}80\%$ of their total energy mix.
+
+2. Is there a relationship between population size and renewable use?
+No, there is no strong or direct relationship. Population size alone does not dictate the percentage of renewable energy adoption.
+Small-population nations (e.g., Norway, Iceland) can achieve high adoption rates quickly because their total baseline energy demand is lower.
+Large-population nations (e.g., China, India, US) may lead the world in total megawatt capacity generated, but because their baseline energy consumption is enormous, their percentage mix (%Renewable) grows more gradually.
+
+3. How does changing the filter affect your visualization?Higher thresholds (e.g., filtering $>70\%$ vs $>50\%$): Reduces visual clutter by removing average and low performers, making it easier to isolate and analyze top clean-energy leaders.Narrowing the subset (e.g., region-specific filters like Asia): Highlights local trends and clustering without skewing from global outliers, but hides the overall macro distribution across the rest of the world.

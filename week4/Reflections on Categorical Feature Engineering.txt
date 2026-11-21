@@ -1,0 +1,10 @@
+1. How does the number of combinations scale?Multiplicative Scaling:
+The total number of combinations scales multiplicatively. If Feature A has $n$ unique values and Feature B has $m$ values, the total number of combined categories is always $n \times m$.For example, 
+3 regions and 3 energy types give $3 \times 3 = 9$ rows. If you reduce the regions to 2, it drops to $2 \times 3 = 6$ rows.
+
+2. What happens when you add more categories?
+Exponential Expansion (Curse of Dimensionality): Each new categorical feature you add multiplies the total size of the feature space. If you added a third feature (like 'Policy Type' with 4 options), your total combinations would instantly jump to $3 \times 3 \times 4 = 36$ rows.In real-world machine learning, combining too many categorical features creates massive, sparse tables, which can lead to overfitting or high memory usage if you apply one-hot encoding to them
+
+.3. What would happen if one category had 10+ values?
+High Cardinality Explosion:
+The size of your dataset or feature space would skyrocket. If you have 3 regions and a new energy category with 10 values, your combinations jump to $3 \times 10 = 30$ rows right away.If you crossed multiple high-cardinality features (e.g., three features with 10 values each), you would generate $10 \times 10 \times 10 = 1,000$ unique combinations, making downstream data analysis or modeling much more complex.

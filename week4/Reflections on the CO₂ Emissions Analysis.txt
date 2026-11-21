@@ -1,0 +1,20 @@
+1. Which combinations show the lowest or most consistent emissions?
+Lowest Emissions: All non-biomass strategies—Solar, Wind, and Hydro—demonstrate the lowest emissions profile. Because they share a lower mean parameter ($\mu = 3$), their box plots cluster significantly lower on the y-axis compared to biomass.
+
+Consistency: All categories share the same standard deviation ($\sigma = 1.2$), meaning they exhibit a comparable level of internal consistency (spread). However, the non-biomass group consistently stays within a lower per-capita emission band, making them more predictable options for low-carbon targets.
+
+2. Are there any clear outliers?
+Statistical Outliers: Yes. Because the data was generated using a normal distribution (random.gauss), you will see individual points (dots) plotted beyond the whiskers of several box plots.
+
+These represent random high or low-end data points that fall outside the typical $1.5 \times \text{IQR}$ (Interquartile Range) boundary for each specific region-energy category.
+
+3. How would you summarize these findings for a policy team?
+If you were presenting this to a policy team, you could frame it like this:
+
+Executive Summary: Regional Energy Strategy & CO₂ Impact
+
+Technology-Driven Divide: The data reveals a clear performance gap. Solar, Wind, and Hydro consistently maintain lower per-capita emissions profiles (medians hovering around 3 tonnes) across all geographic regions.
+
+Biomass Trade-offs: Biomass strategies currently exhibit a higher emissions baseline (μ=6), indicating they may require stricter technological filters, carbon capture, or efficiency upgrades before being scaled as "green" alternatives.
+
+Geographic Uniformity: Because the simulation applied uniform parameters across regions, the variance is driven primarily by the energy type rather than the region. Policy incentives should therefore prioritize decarbonizing the energy mix portfolio first, treating region-specific tweaks as secondary optimizations.
